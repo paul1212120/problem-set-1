@@ -1,0 +1,51 @@
+Set 1
+Probleme alese: Stocks si Feribot
+Explicatie Stocks:
+Citim N(numar actiuni), B(numar dolari), L(pierdere dolari maxima), dupa vedem ce stock-uri avem, la ce pret se afla si cum pot fluctua, ori maxim, ori minim(si salvam cele 3 in niste vectori).
+Ne facem o matrice DP cu B linii si L coloane, in care vrem sa vedem cati dolari am dat pe actiuni si care ar fi pierderea maxima pentru aceste actiuni.
+Luam un caz de baza dp[0][0] = 0, adica n-avem bani/n-am dat bani pe ceva, deci incepem cu 0.
+Printr-un for verificam toate valorile stock-urilor la momentul actual, dupa care trecem prin toate elementele din dp, vedem daca avem destui bani sa cumparam stock-ul si daca avem destul pentru a suporta pierderea, daca da verificam care e maximul dintre valoarea precedenta pe care am aflat-o pentru acei bani cheltuiti si dintre profitul pe care l-am face, adica diferenta dintre all-time high-ul actiunii - valoarea lui de acum.
+In final, trecem prin toate valorile din dp si doar cautam un profit maxim.
+Drept complexitate, ca spatiu folosim cel mai mult pentru matricea dp, deci O(B * L), ca timp e putin mai rau ca avem 3 for-uri, deci ar veni O(N * (B-val) * (L-val+minValue)), adica O(N * B * L), pentru ca restul sunt valori neglijabile.
+
+Explicatie Feribot:
+Citim n(numarul de masini), k(numarul de feriboturi) si greutatile fiecarei masini intr-un vector.
+In timp ce citim greutatile, pastram intr-o variabila long(altfel am vazut ca picau teste din cauza valorilor mari) totalul greutatilor tuturor masinilor, precum si greutatea maxima a unei singure masini/vehicul.
+Pentru a nu trece prin toate numerele din intervalul greutate maxima a unui vehicul - total greutati vehicule, vom face o cautare binara pentru a minimiza costul/capacitatea de care avem nevoie pentru a ne incadra in k feriboturi.
+Ne uitam: avem spatiu sa mai luam un vehicul pe feribot? daca da, doar ii adaugam greutatea la costul de acum, daca nu chemam alt feribot ca sa-l care si resetam greutatea/costul.
+Daca ne incadram in k feriboturi inseamna ca trebuie scurtat intervalul, adica putem avea o capacitate mai mica decat cea de acum, deci cautarea binara taie intervalul in prima jumatate, daca nu ramanem cu intervalul din dreapta.
+In final o sa ajungem in cazul in care am ajuns la o capacitate dorita, moment in care afisam ori st ori dr, pentru ca ele vor fi egale in final, reprezentand capacitatea minima a unui feribot.
+Din punctul de vedere al complexitatii: temporal, lucrul care o sa ne ocupe cel mai mult spatiu e cautarea binara, pentru ca avem si un for acolo pana la n, deci va fi O(log G * n), unde G e greutatea totala a tuturor masinilor carate, iar spatial singurul lucru care ocupa ceva este vectorul de greutati, deci avem O(n)
+
+
+Set 2
+Problema aleasa: Prinel
+Explicatie:
+Citim n(numarul de target-uri/puncte) si k(numarul maxim de operatii), cand citim target-urile, ne pastram intr-o variabila target-ul cel mai mare si dupa citim punctele;
+Ne facem un vector pentru a numara cate operatii avem nevoie pentru a obtine un anumit numar, initial punand o valoare foarte mare in vector, pentru ca stim ca ea nu va fi atinsa niciodata si avem cazul de baza = 0, adica pentru cifra 1, nu avem nevoie de nicio operatie pentru a o obtine.
+Trecem prin toate valorile de la 1 la target-ul cel mai mare si pentru fiecare numar in parte, ii verificam divizorii si vedem numarul minim de operatii pentru a ajunge la un anumit numar; daca am reusit cu o valoare precedenta sa ajungem la un minim, verificam acel minim cu numarul de operatii folosite pana acum + 1.
+Se transforma in mare parte intr-o variatie a knapsack 0-1(alegem obiectul, nu-l luam pe parti).
+Ne facem inca un vector, acum pentru DP si initializam toate elementele cu -1, deoarece stim ca asta e o valoare unreachable, pentru ca avem cazul de baza dp[0] = 0, adica la inceput n-avem puncte deloc.
+Dupa iteram printr-un for, luam doar numarul de operatii pentru target-urile citite la inceput si verificam daca avem destul spatiu in dp ca sa primim punctele pentru un anumit target; ne uitam, avem o valoare diferita de -1? daca da, inseamna ca am gasit un target valid si ne adaugam punctele(si actualizam ca sa avem mereu maximul) si scadem numarul de operatii ramase.
+La final afisam punctele obtinute.
+Complexitate: ca spatiu ocupam cel mai mult in dp, ca sunt k elemente deci ar veni O(K)(K avea cel mai mare interval in enunt, pana la 10 la a 6-a, nu cred ca are rost sa zic de restul de vectori) si ca timp avem O(N * K) in for-ul de la dp
+
+
+Set 3
+Problema aleasa: Crypto
+Explicatie:
+Nu cred ca are rost sa zic de include-uri, am pus un define, fix cum era in laborator pentru MOD.
+Citim lungimea cheii(N), respectiv a subsirului(L) din fisier, dupa cheia si subsirul propriu-zis.
+Ne luam un vector de char-uri pentru a gasi fiecare litera(diferita) din subsirul S.
+Folosindu-ne de un alt vector "exista", ne asiguram ca luam doar prima aparitie a unei litere din subsir(cu toate ca lungimea subsirului e de maximum 10, sa zicem ca ar fi putin mai eficient, daca avem 10 litere la fel, n-ar avea rost sa trecem prin toate, cred ca ar pica ceva oricum(in for-uri).
+Ne facem o matrice DP cu N linii si L coloane, dupa avem cazul de baza:
+dp[0][0] = 1, adica in cate moduri putem pune 0 litere din S in 0 caractere din K, un mod pentru ca sirul e acelasi ca sirul initial
+Iteram prin matrice si avem doua cazuri:
+-gasim '?' => ce putem sa punem in locul lui '?', o litera din literele gasite mai devreme; intai stim avem o litera, dar nu stim daca e ce cautam, deci luam suma de deasupra si continuam, dar daca c == S[j], am gasit litera de pe pozitia j din subsir, cum e si logic, adaugam pe diagonala, adica noi mereu o sa trecem prin literele din cheie prin i, dar crestem si j-ul doar cand gasim litera de care avem nevoie;
+-avem o litera in cheie => facem acelasi lucru ca in celalalt caz, dar se schimba cealalta conditie, in loc sa verificam ce caracter din vectorul de litere putem sa punem in locul '?', doar verificam ce avem pe K[i] si daca e egal cu S[j], adaugam pe diagonala, ca mai sus;
+Dupa ce trecem prin toate posibilitatile(am vazut acum ca o sa avem deasupra diagonalei mereu 0, deci puteam sa mai optimizez codul), luam elementul din capatul din dreapta jos al matricei, acesta reprezentand numarul de aparitii ale subsirului S in cheia K.
+Din punctul de vedere al complexitatii, cred ca avem O(N * L), dar L e maximum 10, deci tinde catre O(N) si spatial(marimea matricei dp) si temporal(parcurgerea matricei dp in mare parte).
+
+Referinte:
+-pentru Prinel: am incercat sa folosesc codul din laboratorul 3 de la knapsack 0-1, dar nu era destul de eficient si am preluat de aici o secventa de cod:https://www.geeksforgeeks.org/0-1-knapsack-problem-dp-10/
+-pentru Crypto: m-am mai uitat peste asta:https://www.geeksforgeeks.org/wildcard-pattern-matching/
